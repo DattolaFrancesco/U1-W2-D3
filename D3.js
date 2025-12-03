@@ -134,28 +134,36 @@ const eyeColor = {
   yellow: [],
   brown: [],
   red: [],
-  bluegray: [],
+  "blue-gray": [],
 };
 /* ESERCIZIO 5
   Utilizza uno switch statement per inserire uno ad uno gli oggetti dei personaggi di "starWarsCharacters" negli array relativi al colore degli occhi precedentemente creati.
   Ogni personaggio dovrà finire nell'array corrispondente al suo colore degli occhi (al valore della sua proprietà "eye_color").
 */
 for (let i = 0; i < starWarsCharacters.length; i++) {
-  switch (starWarsCharacters[i].eye_color) {
+  let character = starWarsCharacters[i];
+  let characterClone = Object.assign({}, character);
+  switch (characterClone.eye_color) {
     case "blue":
-      eyeColor.blue.push(starWarsCharacters[i]);
+      delete characterClone.eye_color;
+      eyeColor.blue.push(characterClone);
+
       break;
     case "yellow":
-      eyeColor.yellow.push(starWarsCharacters[i]);
+      delete characterClone.eye_color;
+      eyeColor.yellow.push(characterClone);
       break;
     case "brown":
-      eyeColor.brown.push(starWarsCharacters[i]);
+      delete characterClone.eye_color;
+      eyeColor.brown.push(characterClone);
       break;
     case "red":
-      eyeColor.red.push(starWarsCharacters[i]);
+      delete characterClone.eye_color;
+      eyeColor.red.push(characterClone);
       break;
     case "blue-gray":
-      eyeColor.bluegray.push(starWarsCharacters[i]);
+      delete characterClone.eye_color;
+      eyeColor["blue-gray"].push(characterClone);
       break;
   }
 }
@@ -204,7 +212,11 @@ console.log(starWarsCharacters);
 */
 console.log(charactersNames.length);
 for (let i = 0; i < charactersNames.length; i++) {
-  if (charactersNames[i] === femaleCharacters[0].name || charactersNames[i] === femaleCharacters[1].name) charactersNames.splice(i, 1);
+  for (let j = 0; j < femaleCharacters.length; j++) {
+    if (femaleCharacters[j].name === charactersNames[i]) {
+      charactersNames.splice(i, 1);
+    }
+  }
 }
 console.log(charactersNames.length);
 /* --EXTRA-- ESERCIZIO 10
